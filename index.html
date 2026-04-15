@@ -1,75 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Library Management System</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <div class="lms-header">
-    <div class="lms-header-icon">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M4 2h10l6 6v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v16h14V9h-5V4H4zm2 8h10v2H6v-2zm0 4h7v2H6v-2z"/>
-      </svg>
-    </div>
-    <div class="lms-header-text">
-      <h1>Library Management System</h1>
-      <p>Track, issue, and manage your book collection</p>
-    </div>
-  </div>
-
-  <div class="lms-body">
-
-    <div class="stats-row">
-      <div class="stat-card">
-        <div class="stat-label">Total Books</div>
-        <div class="stat-value" id="statTotal">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Available</div>
-        <div class="stat-value" id="statAvail">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Checked Out</div>
-        <div class="stat-value" id="statOut">0</div>
-      </div>
-    </div>
-
-    <div class="main-card">
-
-      <div class="section-block">
-        <div class="section-label">Add a book</div>
-        <div class="add-row">
-          <input type="text" id="bookName" placeholder="Enter book title…">
-          <button class="btn-primary" onclick="addBook()">+ Add Book</button>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📖</div>
+                <div class="logo-text">
+                    <h1>Library Management System</h1>
+                    <p>Track, issue, and manage your book collection</p>
+                </div>
+            </div>
         </div>
-      </div>
+    </header>
 
-      <div class="section-block">
-        <div class="section-label">Search</div>
-        <div class="search-wrap">
-          <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-          <input type="text" id="searchBox" placeholder="Search by title…" oninput="searchBook()">
+    <main>
+        <!-- User Selection Section -->
+        <div class="user-section">
+            <div class="user-label">CURRENT USER</div>
+            <div class="user-selector">
+                <button class="user-btn active" data-user="1">
+                    <span class="user-avatar">👤</span>
+                    <span class="user-name">Alice</span>
+                </button>
+                <button class="user-btn" data-user="2">
+                    <span class="user-avatar">👤</span>
+                    <span class="user-name">Bob</span>
+                </button>
+                <button class="user-btn" data-user="3">
+                    <span class="user-avatar">👤</span>
+                    <span class="user-name">Charlie</span>
+                </button>
+            </div>
+            <div class="user-books">
+                <span class="user-books-label">Books issued to <span id="currentUserName">Alice</span>:</span>
+                <span id="userBookCount">0</span>
+            </div>
         </div>
-      </div>
 
-      <div class="list-header">
-        <div class="section-label" style="margin:0">Book list</div>
-        <span class="count-badge" id="countBadge">0 books</span>
-      </div>
+        <!-- Stats Section -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <span class="stat-label">TOTAL BOOKS</span>
+                <span class="stat-value" id="totalBooks">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">AVAILABLE</span>
+                <span class="stat-value" id="availableBooks">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">CHECKED OUT</span>
+                <span class="stat-value" id="checkedOutBooks">0</span>
+            </div>
+        </div>
 
-      <ul class="book-list" id="bookList"></ul>
+        <!-- Add Book Section -->
+        <div class="card add-book-card">
+            <span class="card-label">ADD A BOOK</span>
+            <div class="add-book-form">
+                <input type="text" id="bookTitle" placeholder="Enter book title…">
+                <input type="number" id="bookCopies" placeholder="Copies" min="1" value="1">
+                <button id="addBookBtn">+ Add Book</button>
+            </div>
+        </div>
 
+        <!-- Search Section -->
+        <div class="card search-card">
+            <span class="card-label">SEARCH</span>
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search by title…">
+            </div>
+        </div>
+
+        <!-- Book List Section -->
+        <div class="card book-list-card">
+            <div class="book-list-header">
+                <span class="card-label">BOOK LIST</span>
+                <span class="book-count" id="bookCountLabel">0 books</span>
+            </div>
+            <div class="book-list" id="bookList">
+                <!-- Books will be dynamically added here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Conflict Modal -->
+    <div class="modal-overlay" id="conflictModal">
+        <div class="modal">
+            <div class="modal-icon">⚠️</div>
+            <h3>Book Unavailable</h3>
+            <p id="conflictMessage">This book is currently issued to another user.</p>
+            <button class="modal-btn" id="closeModal">OK</button>
+        </div>
     </div>
-  </div>
 
-  <div class="toast" id="toast"></div>
-
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
